@@ -1,0 +1,32 @@
+{
+    "timestamp": "2026-12-08T20:08:27",
+    "total_devices": 3,
+    "reachable": 3,
+    "unreachable": 0,
+    "devices": {
+        "R1": {
+            "management_ip": "172.20.20.2",
+            "data_plane_ip": "10.0.12.1",
+            "platform": "FRR",
+            "role": "Router",
+            "router_id": "1.1.1.1",
+            "status": "reachable"
+        },
+        "R2": {
+            "management_ip": "172.20.20.3",
+            "data_plane_ip": "10.0.12.2",
+            "platform": "FRR",
+            "role": "Router",
+            "router_id": "2.2.2.2",
+            "status": "reachable"
+        },
+        "R3": {
+            "management_ip": "172.20.20.4",
+            "data_plane_ip": "10.0.23.2",
+            "platform": "FRR",
+            "role": "Router",
+            "router_id": "3.3.3.3",
+            "status": "reachable"
+        }
+    }
+}

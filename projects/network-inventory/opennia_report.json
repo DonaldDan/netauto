@@ -1,0 +1,77 @@
+{
+    "timestamp": "2026-12-10T07:41:15",
+    "devices": {
+        "R1": {
+            "reachability": "REACHABLE",
+            "interface_health": "HEALTHY",
+            "ospf_health": "HEALTHY",
+            "overall_status": "HEALTHY",
+            "interfaces": {
+                "eth0": "UP",
+                "eth1": "UP",
+                "eth2": "UP",
+                "lo": "UP"
+            },
+            "ospf_neighbors": [
+                {
+                    "neighbor": "3.3.3.3",
+                    "state": "Full/DR"
+                },
+                {
+                    "neighbor": "2.2.2.2",
+                    "state": "Full/DR"
+                }
+            ]
+        },
+        "R2": {
+            "reachability": "REACHABLE",
+            "interface_health": "HEALTHY",
+            "ospf_health": "HEALTHY",
+            "overall_status": "HEALTHY",
+            "interfaces": {
+                "eth0": "UP",
+                "eth1": "UP",
+                "eth2": "UP",
+                "lo": "UP"
+            },
+            "ospf_neighbors": [
+                {
+                    "neighbor": "3.3.3.3",
+                    "state": "Full/Backup"
+                },
+                {
+                    "neighbor": "1.1.1.1",
+                    "state": "Full/Backup"
+                }
+            ]
+        },
+        "R3": {
+            "reachability": "REACHABLE",
+            "interface_health": "HEALTHY",
+            "ospf_health": "HEALTHY",
+            "overall_status": "HEALTHY",
+            "interfaces": {
+                "eth0": "UP",
+                "eth1": "UP",
+                "eth2": "UP",
+                "lo": "UP"
+            },
+            "ospf_neighbors": [
+                {
+                    "neighbor": "2.2.2.2",
+                    "state": "Full/DR"
+                },
+                {
+                    "neighbor": "1.1.1.1",
+                    "state": "Full/Backup"
+                }
+            ]
+        }
+    },
+    "summary": {
+        "total_devices": 3,
+        "healthy": 3,
+        "degraded": 0,
+        "unreachable": 0
+    }
+}
