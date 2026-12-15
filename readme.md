@@ -107,6 +107,9 @@ docker exec <container> vtysh -c "show ip ospf neighbor"
 ```
 
 The application extracts neighbor router IDs and adjacency states.
+![Alt text describing the snapshot](projects/snapshot/Ospf-neigbor-r1.png)
+![Alt text describing the snapshot](projects/snapshot/Ospf-neigbor-r2.png)
+![Alt text describing the snapshot](projects/snapshot/Ospf-neigbor-r3.png)
 
 It compares discovered neighbors against the expected OSPF neighbors defined in the inventory.
 
