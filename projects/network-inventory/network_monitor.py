@@ -164,7 +164,7 @@ def monitor_network():
     with open("opennia_report.json".replace(" ", ""), "w") as file:
         json.dump(report, file, indent=4)
 
-    print("\n========== OPENNIA NETWORK REPORT ==========")
+    print("\n========== NETWORK AUTOMATION REPORT ==========")
 
     for name, device in report["devices"].items():
         print(f"\n{name}")
@@ -178,7 +178,7 @@ def monitor_network():
     print(f"Healthy: {healthy}")
     print(f"Degraded: {report['summary']['degraded']}")
     print(f"Unreachable: {unreachable}")
-    print("\nReport saved to open_nia_report.json")
+    print("\nReport saved to opennia_report.json")
 
 
 monitor_network()

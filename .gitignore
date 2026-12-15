@@ -2,3 +2,9 @@
 **/__pycache__/
 *.py[cod]
 **/.env
+*:Zone.Identifier
+
+# Backups
+backups/
+*.bak
+frr-lab.clab.drawio

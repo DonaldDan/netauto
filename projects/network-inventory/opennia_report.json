@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-12-10T07:41:15",
+    "timestamp": "2026-12-14T20:34:24",
     "devices": {
         "R1": {
             "reachability": "REACHABLE",
@@ -37,7 +37,7 @@
             "ospf_neighbors": [
                 {
                     "neighbor": "3.3.3.3",
-                    "state": "Full/Backup"
+                    "state": "Full/DR"
                 },
                 {
                     "neighbor": "1.1.1.1",
@@ -59,7 +59,7 @@
             "ospf_neighbors": [
                 {
                     "neighbor": "2.2.2.2",
-                    "state": "Full/DR"
+                    "state": "Full/Backup"
                 },
                 {
                     "neighbor": "1.1.1.1",

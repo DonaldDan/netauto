@@ -18,7 +18,7 @@
       }
     }
   },
-  "ssh-pub-keys": [],
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICNmL71uUvEchxRUFYcj+KSrGv7yGE8YT63pRuWBnbMF"],
   "nodes": {
     "r1": {
       "index": "0",
@@ -138,13 +138,13 @@
         "a": {
           "node": "r1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:59:20:ba",
+          "mac": "aa:c1:ab:9a:28:ac",
           "peer": "z"
         },
         "z": {
           "node": "r2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:8d:53:58",
+          "mac": "aa:c1:ab:2c:61:4a",
           "peer": "a"
         }
       }
@@ -154,13 +154,13 @@
         "a": {
           "node": "r2",
           "interface": "eth2",
-          "mac": "aa:c1:ab:4b:d7:b9",
+          "mac": "aa:c1:ab:cc:83:62",
           "peer": "z"
         },
         "z": {
           "node": "r3",
           "interface": "eth1",
-          "mac": "aa:c1:ab:54:9c:d7",
+          "mac": "aa:c1:ab:ed:51:b5",
           "peer": "a"
         }
       }
@@ -170,13 +170,13 @@
         "a": {
           "node": "r3",
           "interface": "eth2",
-          "mac": "aa:c1:ab:47:41:14",
+          "mac": "aa:c1:ab:c1:82:20",
           "peer": "z"
         },
         "z": {
           "node": "r1",
           "interface": "eth2",
-          "mac": "aa:c1:ab:46:5d:09",
+          "mac": "aa:c1:ab:8e:20:ad",
           "peer": "a"
         }
       }
