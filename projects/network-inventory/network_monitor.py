@@ -2,6 +2,7 @@
 import json
 import subprocess
 from datetime import datetime
+from config_drift_detector import detect_drift
 
 routers = {
     "R1": "clab-frr-lab-r1",
@@ -68,9 +69,54 @@ def check_ospf(container):
     return states
 
 
+def validate_inventory(inventory):
+    required_fields = [
+        "management_ip",
+        "ip",
+        "platform",
+        "role",
+        "router_id",
+        "expected_ospf_neighbors"
+    ]
+
+    errors = []
+
+    for router, details in inventory.items():
+        if router == "router_count":
+            continue
+        if not isinstance(details, dict):
+            errors.append(f"{router}: inventory record must be a dictionary")
+            continue
+
+        for field in required_fields:
+            if field not in details:
+                errors.append(
+                    f"{router}: missing required field '{field}'"
+                )
+
+        if "expected_ospf_neighbors" in details:
+            if not isinstance(details["expected_ospf_neighbors"], list):
+                errors.append(
+                    f"{router}: expected_ospf_neighbors must be a list"
+                )
+
+    if errors:
+        print("\nINVENTORY VALIDATION FAILED")
+
+        for error in errors:
+            print(f"ERROR: {error}")
+
+        return False
+
+    print("INVENTORY VALIDATION: PASSED")
+    return True
+
+
 def monitor_network():
     with open("inventory.json", "r") as file:
         inventory = json.load(file)
+    if not validate_inventory(inventory):
+        return
 
     report = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
@@ -88,7 +134,10 @@ def monitor_network():
                 "reachability": "UNREACHABLE",
                 "interface_health": "UNKNOWN",
                 "ospf_health": "UNKNOWN",
+                "configuration_drift": "UNKNOWN",
                 "overall_status": "UNREACHABLE",
+                "interfaces": [],
+                "ospf_neighbors": []
             }
             continue
 
@@ -127,20 +176,23 @@ def monitor_network():
             else "DEGRADED"
         )
 
+        drift_result = detect_drift(name.lower())
         overall = (
             "HEALTHY"
             if interface_health == "HEALTHY"
             and ospf_health == "HEALTHY"
+            and drift_result["status"] == "NO_DRIFT"
             else "DEGRADED"
-        )
+            )
         report["devices"][name] = {
-            "reachability": "REACHABLE",
-            "interface_health": interface_health,
-            "ospf_health": ospf_health,
-            "overall_status": overall,
-            "interfaces": interfaces,
-            "ospf_neighbors": neighbors
-        }
+                "reachability": "REACHABLE",
+                "interface_health": interface_health,
+                "ospf_health": ospf_health,
+                "configuration_drift": drift_result["status"],
+                "overall_status": overall,
+                "interfaces": interfaces,
+                "ospf_neighbors": neighbors
+            }
 
     total = len(report["devices"])
 
@@ -154,11 +206,22 @@ def monitor_network():
         if d["overall_status"] == "UNREACHABLE"
     )
 
+    drift_detected = sum(
+        1 for d in report["devices"].values()
+        if d["configuration_drift"] == "DRIFT_DETECTED"
+        )
+
+    drift_errors = sum(
+        1 for d in report["devices"].values()
+        if d["configuration_drift"] == "ERROR"
+)
     report["summary"] = {
         "total_devices": total,
         "healthy": healthy,
         "degraded": total - healthy - unreachable,
-        "unreachable": unreachable
+        "unreachable": unreachable,
+        "devices_with_drift": drift_detected,
+        "devices_with_drift_errors": drift_errors
     }
 
     with open("opennia_report.json".replace(" ", ""), "w") as file:
@@ -171,6 +234,7 @@ def monitor_network():
         print(f"Reachability: {device['reachability']}")
         print(f"Interface Health: {device['interface_health']}")
         print(f"OSPF Health: {device['ospf_health']}")
+        print(f"Configuration Drift: {device['configuration_drift']}")
         print(f"Overall Status: {device['overall_status']}")
 
     print("\n========== SUMMARY ==========")
@@ -178,6 +242,8 @@ def monitor_network():
     print(f"Healthy: {healthy}")
     print(f"Degraded: {report['summary']['degraded']}")
     print(f"Unreachable: {unreachable}")
+    print(f"Devices with configuration drift: {drift_detected}")
+    print(f"Devices with drift errors: {drift_errors}")
     print("\nReport saved to opennia_report.json")
 
 

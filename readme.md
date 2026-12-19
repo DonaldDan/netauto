@@ -123,6 +123,7 @@ Implemented a combined health assessment that evaluates:
 - Device reachability.
 - Interface health.
 - OSPF adjacency health.
+- Drift detection
 - Overall device status.
 
 Devices are classified as:
@@ -140,6 +141,7 @@ The application generates an `opennia_report.json` file containing:
 - Device health information.
 - Interface status.
 - OSPF neighbor information.
+- drift detected on Routers
 - Overall device health.
 - Network health summary.
 
@@ -310,6 +312,37 @@ Netauto/
 ```
 
 The structure may evolve as the platform grows.
+## Project Progress
+The project currently includes:
+ - Configuration backups - Maintains baseline running configurations for comparison.
+ - Configuration drift detection - Compares current router configurations against saved baselines and identifies configuration changes.
+### Configuration Drift Integration
+Successfully integrated configuration drift detection into the main Netauto network monitoring workflow.
+
+The monitoring system can now:
+ - Retrieve a router's current running configuration.
+ - Compare it against its saved baseline configuration.
+ - Identify configuration differences.
+ - Report DRIFT_DETECTED, NO_DRIFT, or ERROR.
+ - Mark a router as DEGRADED when configuration drift is detected.
+
+Include configuration drift results in the JSON monitoring report and network-wide summary.
+
+Validation and Testing
+
+ - Tested the integrated monitoring workflow using a three-router FRRouting topology deployed with Containerlab.
+ - A controlled configuration change was introduced on R1 to simulate configuration drift.
+ ![Alt text describing the snapshot](projects/snapshot/Drift-found-R1.png)
+Test results:
+ - R1 correctly reported DRIFT_DETECTED.
+ - R1's overall health status changed to DEGRADED.
+ - R2 and R3 remained HEALTHY.
+
+The network summary correctly reported one device with configuration drift.
+After removing the temporary configuration change, all three routers returned to HEALTHY.
+The final monitoring report showed zero degraded devices and zero configuration drift.
+![Alt text describing the snapshot](projects/snapshot/Drift-detection.png)
+
 
 ## 9. Running the Proof of Concept
 

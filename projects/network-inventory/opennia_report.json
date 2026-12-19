@@ -1,10 +1,11 @@
 {
-    "timestamp": "2026-12-14T20:34:24",
+    "timestamp": "2026-12-19T07:53:27",
     "devices": {
         "R1": {
             "reachability": "REACHABLE",
             "interface_health": "HEALTHY",
             "ospf_health": "HEALTHY",
+            "configuration_drift": "NO_DRIFT",
             "overall_status": "HEALTHY",
             "interfaces": {
                 "eth0": "UP",
@@ -27,6 +28,7 @@
             "reachability": "REACHABLE",
             "interface_health": "HEALTHY",
             "ospf_health": "HEALTHY",
+            "configuration_drift": "NO_DRIFT",
             "overall_status": "HEALTHY",
             "interfaces": {
                 "eth0": "UP",
@@ -36,12 +38,12 @@
             },
             "ospf_neighbors": [
                 {
-                    "neighbor": "3.3.3.3",
-                    "state": "Full/DR"
-                },
-                {
                     "neighbor": "1.1.1.1",
                     "state": "Full/Backup"
+                },
+                {
+                    "neighbor": "3.3.3.3",
+                    "state": "Full/DR"
                 }
             ]
         },
@@ -49,6 +51,7 @@
             "reachability": "REACHABLE",
             "interface_health": "HEALTHY",
             "ospf_health": "HEALTHY",
+            "configuration_drift": "NO_DRIFT",
             "overall_status": "HEALTHY",
             "interfaces": {
                 "eth0": "UP",
@@ -58,11 +61,11 @@
             },
             "ospf_neighbors": [
                 {
-                    "neighbor": "2.2.2.2",
+                    "neighbor": "1.1.1.1",
                     "state": "Full/Backup"
                 },
                 {
-                    "neighbor": "1.1.1.1",
+                    "neighbor": "2.2.2.2",
                     "state": "Full/Backup"
                 }
             ]
@@ -72,6 +75,8 @@
         "total_devices": 3,
         "healthy": 3,
         "degraded": 0,
-        "unreachable": 0
+        "unreachable": 0,
+        "devices_with_drift": 0,
+        "devices_with_drift_errors": 0
     }
 }
