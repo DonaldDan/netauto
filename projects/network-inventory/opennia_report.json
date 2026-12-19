@@ -1,12 +1,12 @@
 {
-    "timestamp": "2026-12-19T07:53:27",
+    "timestamp": "2026-12-19T08:56:25",
     "devices": {
         "R1": {
             "reachability": "REACHABLE",
             "interface_health": "HEALTHY",
             "ospf_health": "HEALTHY",
-            "configuration_drift": "NO_DRIFT",
-            "overall_status": "HEALTHY",
+            "configuration_drift": "DRIFT_DETECTED",
+            "overall_status": "DEGRADED",
             "interfaces": {
                 "eth0": "UP",
                 "eth1": "UP",
@@ -73,10 +73,10 @@
     },
     "summary": {
         "total_devices": 3,
-        "healthy": 3,
-        "degraded": 0,
+        "healthy": 2,
+        "degraded": 1,
         "unreachable": 0,
-        "devices_with_drift": 0,
+        "devices_with_drift": 1,
         "devices_with_drift_errors": 0
     }
 }

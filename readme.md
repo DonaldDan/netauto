@@ -332,7 +332,7 @@ Validation and Testing
 
  - Tested the integrated monitoring workflow using a three-router FRRouting topology deployed with Containerlab.
  - A controlled configuration change was introduced on R1 to simulate configuration drift.
- ![Alt text describing the snapshot](projects/snapshot/Drift-found-R1.png)
+ ![Alt text describing the snapshot](projects/snapshot/Drift-detector-R1.png)
 Test results:
  - R1 correctly reported DRIFT_DETECTED.
  - R1's overall health status changed to DEGRADED.
